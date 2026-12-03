@@ -1,0 +1,47 @@
+[
+  {
+    "date": "2026-12-03",
+    "number": 1,
+    "kind": "public_teaching_update",
+    "unit": {
+      "id": "unit-001",
+      "title": "顯示文字與使用變數",
+      "topic": "print() · 字串 · 指派",
+      "track": "Python 基礎",
+      "minutes": 8,
+      "blocks": [
+        {
+          "title": "讓程式記住課程名稱",
+          "code": "print(\"開始學習 Python\")\nlesson_name = \"讀取詞彙資料\"\nprint(lesson_name)",
+          "notes": [
+            [
+              "print(\"開始學習 Python\")",
+              "print 是內建函式；() 呼叫它，將括號中的字串交給它顯示。雙引號標示文字範圍，本身不會出現在輸出。"
+            ],
+            [
+              "lesson_name = \"讀取詞彙資料\"",
+              "lesson_name 是變數名稱，底線連接單字。= 將右方的字串指派給左方名稱；這一行不會顯示內容。"
+            ],
+            [
+              "print(lesson_name)",
+              "不加引號表示取得變數的值。print(\"lesson_name\") 才是直接顯示名稱本身。Python 按由上到下的順序執行。"
+            ]
+          ],
+          "task": "手打三行，再加一行 print(\"lesson_name\") 比較。",
+          "expected": "開始學習 Python\n讀取詞彙資料"
+        }
+      ],
+      "check": "為什麼 print(lesson_name) 裡的變數不加引號？",
+      "sources": [
+        {
+          "title": "Python 官方教學",
+          "url": "https://docs.python.org/zh-tw/3/tutorial/"
+        },
+        {
+          "title": "Python 標準函式庫",
+          "url": "https://docs.python.org/3/library/"
+        }
+      ]
+    }
+  }
+]
