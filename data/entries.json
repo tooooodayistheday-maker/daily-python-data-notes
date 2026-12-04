@@ -43,5 +43,54 @@
         }
       ]
     }
+  },
+  {
+    "date": "2026-12-04",
+    "number": 2,
+    "kind": "public_teaching_update",
+    "unit": {
+      "id": "unit-002",
+      "title": "數字、運算與長度",
+      "topic": "int · + · len()",
+      "track": "Python 基礎",
+      "minutes": 7,
+      "blocks": [
+        {
+          "title": "計算數量與文字長度",
+          "code": "word = \"Python\"\nword_count = 3\nprint(word_count + 2)\nprint(len(word))",
+          "notes": [
+            [
+              "word = \"Python\"",
+              "將字串指派給 word。Python 這六個英文字母是字串內容，引號不算長度。"
+            ],
+            [
+              "word_count = 3",
+              "沒有引號的 3 是整數 int；\"3\" 是字串 str，兩者可用的運算不同。"
+            ],
+            [
+              "print(word_count + 2)",
+              "先計算 3 + 2，再顯示結果 5。+ 在這裡是數字加法。"
+            ],
+            [
+              "print(len(word))",
+              "先執行內層 len(word) 得到 6，再交給外層 print。len 不能直接計算整數的長度。"
+            ]
+          ],
+          "task": "把 word 改成 \"data\"，先預測結果再執行。",
+          "expected": "5\n6"
+        }
+      ],
+      "check": "len(word) 的結果是數字還是字串？",
+      "sources": [
+        {
+          "title": "Python 官方教學",
+          "url": "https://docs.python.org/zh-tw/3/tutorial/"
+        },
+        {
+          "title": "Python 標準函式庫",
+          "url": "https://docs.python.org/3/library/"
+        }
+      ]
+    }
   }
 ]
