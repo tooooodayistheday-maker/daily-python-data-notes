@@ -92,5 +92,50 @@
         }
       ]
     }
+  },
+  {
+    "date": "2026-12-05",
+    "number": 3,
+    "kind": "public_teaching_update",
+    "unit": {
+      "id": "unit-003",
+      "title": "串列與第一筆資料",
+      "topic": "list · [] · 索引",
+      "track": "Python 基礎",
+      "minutes": 8,
+      "blocks": [
+        {
+          "title": "把多個詞放在一起",
+          "code": "words = [\"Python\", \"SQL\", \"資料\"]\nprint(len(words))\nprint(words[0])\nprint(words[1])",
+          "notes": [
+            [
+              "words = [...]",
+              "[] 建立串列，裡面的元素用逗號分隔；此處每個元素都是字串。"
+            ],
+            [
+              "len(words)",
+              "計算元素個數，這裡是 3，不是所有字元的總數。"
+            ],
+            [
+              "words[0] 與 words[1]",
+              "串列索引從 0 開始。0 取第一筆，1 取第二筆；這份串列取 words[3] 會出現 IndexError。"
+            ]
+          ],
+          "task": "加入第四個詞，顯示第三筆，重新計算筆數。",
+          "expected": "3\nPython\nSQL"
+        }
+      ],
+      "check": "3 筆資料最後一筆的索引是多少？",
+      "sources": [
+        {
+          "title": "Python 官方教學",
+          "url": "https://docs.python.org/zh-tw/3/tutorial/"
+        },
+        {
+          "title": "Python 標準函式庫",
+          "url": "https://docs.python.org/3/library/"
+        }
+      ]
+    }
   }
 ]

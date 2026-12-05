@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KNRDWK95"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>串列與第一筆資料｜每天一點 Python</title><meta name="description" content="list · [] · 索引">
+<meta property="og:title" content="串列與第一筆資料｜每天一點 Python"><meta property="og:description" content="list · [] · 索引">
+<meta property="og:type" content="article"><meta property="og:locale" content="zh_TW">
+<link rel="canonical" href="https://tooooodayistheday-maker.github.io/daily-python-data-notes/entries/2026-12-05.html"><link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="application/rss+xml" title="每天一點 Python" href="../feed.xml"></head><body>
+<header class="site-header"><a class="brand" href="../index.html"><span class="brand-code">py.</span><span>每天一點 Python<small>DAILY DATA NOTES</small></span></a>
+<nav aria-label="主要導覽"><a href="../index.html#latest">最新單元</a><a href="../index.html#archive">學習紀錄</a><a href="../index.html#path">學習路線</a></nav></header><main class="article"><a class="back" href="../index.html#archive">回到所有學習筆記</a><div class="article-meta"><span>NOTE 003</span><time>2026-12-05</time><span>Python 基礎</span></div><h1>串列與第一筆資料</h1><p class="article-intro">list · [] · 索引 · 每次約 8 分鐘，可分多次完成</p><div class="article-purpose">這篇要練習的，不只是把程式跑完：先看資料或程式正在做什麼，寫下預測，執行後再說明差異。這是公開教材更新，不是個人完成紀錄。</div><section class="lesson-section"><p class="section-kicker">READ / THINK / PRACTICE</p><h2>把多個詞放在一起</h2><div class="code-head"><span>Python</span><button data-copy="example-1">複製程式碼</button></div><pre><code id="example-1">words = [&quot;Python&quot;, &quot;SQL&quot;, &quot;資料&quot;]
+print(len(words))
+print(words[0])
+print(words[1])</code></pre><div class="explanations"><section><h3><code>words = [...]</code></h3><p>[] 建立串列，裡面的元素用逗號分隔；此處每個元素都是字串。</p></section><section><h3><code>len(words)</code></h3><p>計算元素個數，這裡是 3，不是所有字元的總數。</p></section><section><h3><code>words[0] 與 words[1]</code></h3><p>串列索引從 0 開始。0 取第一筆，1 取第二筆；這份串列取 words[3] 會出現 IndexError。</p></section></div><div class="exercise"><span>換你動手</span><p>加入第四個詞，顯示第三筆，重新計算筆數。</p></div><details><summary>對照範例輸出</summary><pre>3
+Python
+SQL</pre><p>改寫程式後輸出可能不同；請先預測，再執行與解釋。</p></details></section><section class="checkpoint"><span>理解檢查</span><h2>3 筆資料最後一筆的索引是多少？</h2><p>用自己的話回答，再試著改一個條件或一筆資料。能說明「為什麼」，比只得到相同輸出更重要。</p><a class="button" href="../examples/2026-12-05.zip">下載本篇程式與教學資料</a></section><section class="sources"><h2>延伸閱讀與來源</h2><ul><li><a href="https://docs.python.org/zh-tw/3/tutorial/" target="_blank" rel="noopener">Python 官方教學</a></li><li><a href="https://docs.python.org/3/library/" target="_blank" rel="noopener">Python 標準函式庫</a></li></ul><p>教學示例與解說為本站整理；Kaggle 正式練習須自行加入競賽、閱讀規則並使用官方資料。網站示意輸出不是競賽成績。</p></section><a class="previous" href="2026-12-04.html">前一篇：數字、運算與長度</a></main>
+<footer><p>從看懂一行程式，到能說明每一次判斷。</p><p>本站記錄每日公開教材更新，不代表任何個人已完成或掌握。範例資料皆為教學示意。</p><a href="../feed.xml">RSS 訂閱</a></footer>
+<div id="copy-status" role="status" aria-live="polite"></div><script src="../app.js?v=20261204-events1"></script></body></html>
