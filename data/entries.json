@@ -137,5 +137,54 @@
         }
       ]
     }
+  },
+  {
+    "date": "2026-12-06",
+    "number": 4,
+    "kind": "public_teaching_update",
+    "unit": {
+      "id": "unit-004",
+      "title": "字典與欄位",
+      "topic": "dict · {} · 鍵和值",
+      "track": "Python 基礎",
+      "minutes": 10,
+      "blocks": [
+        {
+          "title": "看懂一筆詞彙紀錄",
+          "code": "row = {\"word\": \"Python\", \"category\": \"程式語言\"}\npayload = {\"data\": [row]}\nwords = payload[\"data\"]\nprint(row[\"category\"])\nprint(words[0][\"word\"])",
+          "notes": [
+            [
+              "row = {...}",
+              "{} 建立字典。\"word\" 和 \"category\" 是鍵，冒號右邊是值，逗號分隔兩組鍵值。"
+            ],
+            [
+              "payload = {\"data\": [row]}",
+              "先以 [row] 建立含一筆字典的串列，再放進 data 鍵的值。"
+            ],
+            [
+              "words = payload[\"data\"]",
+              "用字串鍵查出串列。鍵若不存在，會發生 KeyError。"
+            ],
+            [
+              "row[\"category\"] / words[0][\"word\"]",
+              "前者查字典欄位；後者先取串列第一筆，再從該字典取 word。方括號的用途取決於資料型別。"
+            ]
+          ],
+          "task": "新增另一筆 row2，放入 data 串列，再顯示第二筆的 word。",
+          "expected": "程式語言\nPython"
+        }
+      ],
+      "check": "words[0] 的資料型別是什麼？",
+      "sources": [
+        {
+          "title": "Python 官方教學",
+          "url": "https://docs.python.org/zh-tw/3/tutorial/"
+        },
+        {
+          "title": "Python 標準函式庫",
+          "url": "https://docs.python.org/3/library/"
+        }
+      ]
+    }
   }
 ]
