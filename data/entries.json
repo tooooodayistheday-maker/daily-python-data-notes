@@ -186,5 +186,54 @@
         }
       ]
     }
+  },
+  {
+    "date": "2026-12-08",
+    "number": 5,
+    "kind": "public_teaching_update",
+    "unit": {
+      "id": "unit-005",
+      "title": "路徑與讀取檔案",
+      "topic": "from · Path · UTF-8",
+      "track": "Python 基礎",
+      "minutes": 8,
+      "blocks": [
+        {
+          "title": "讀取文字練習檔",
+          "code": "from pathlib import Path\n\nfile_path = Path(\"practice.txt\")\ntext = file_path.read_text(encoding=\"utf-8\")\nprint(text)",
+          "notes": [
+            [
+              "from pathlib import Path",
+              "from 指來源模組，import 指要使用的名稱。pathlib 是 Python 標準函式庫，不需另裝套件。"
+            ],
+            [
+              "Path(\"practice.txt\")",
+              "建立路徑物件，尚未讀檔。相對路徑從工作目錄尋找；網站已準備這個檔案，電腦版需自己建立。"
+            ],
+            [
+              "file_path.read_text(encoding=\"utf-8\")",
+              "句點取得 read_text 方法，() 呼叫它。encoding 是參數名稱，utf-8 是解碼方式。結果是字串。"
+            ],
+            [
+              "print(text)",
+              "顯示讀到的內容；若檔案不存在，前一行就會出現 FileNotFoundError。"
+            ]
+          ],
+          "task": "將路徑故意改成 missing.txt，觀察錯誤後改回。",
+          "expected": "這是我的第一份文字資料。"
+        }
+      ],
+      "check": "Path 物件與檔案內容是同一個東西嗎？",
+      "sources": [
+        {
+          "title": "Python 官方教學",
+          "url": "https://docs.python.org/zh-tw/3/tutorial/"
+        },
+        {
+          "title": "Python 標準函式庫",
+          "url": "https://docs.python.org/3/library/"
+        }
+      ]
+    }
   }
 ]

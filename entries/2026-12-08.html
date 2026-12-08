@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KNRDWK95"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>路徑與讀取檔案｜每天一點 Python</title><meta name="description" content="from · Path · UTF-8">
+<meta property="og:title" content="路徑與讀取檔案｜每天一點 Python"><meta property="og:description" content="from · Path · UTF-8">
+<meta property="og:type" content="article"><meta property="og:locale" content="zh_TW">
+<link rel="canonical" href="https://tooooodayistheday-maker.github.io/daily-python-data-notes/entries/2026-12-08.html"><link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="application/rss+xml" title="每天一點 Python" href="../feed.xml"></head><body>
+<header class="site-header"><a class="brand" href="../index.html"><span class="brand-code">py.</span><span>每天一點 Python<small>DAILY DATA NOTES</small></span></a>
+<nav aria-label="主要導覽"><a href="../index.html#latest">最新單元</a><a href="../index.html#archive">學習紀錄</a><a href="../index.html#path">學習路線</a></nav></header><main class="article"><a class="back" href="../index.html#archive">回到所有學習筆記</a><div class="article-meta"><span>NOTE 005</span><time>2026-12-08</time><span>Python 基礎</span></div><h1>路徑與讀取檔案</h1><p class="article-intro">from · Path · UTF-8 · 每次約 8 分鐘，可分多次完成</p><div class="article-purpose">這篇要練習的，不只是把程式跑完：先看資料或程式正在做什麼，寫下預測，執行後再說明差異。這是公開教材更新，不是個人完成紀錄。</div><section class="lesson-section"><p class="section-kicker">READ / THINK / PRACTICE</p><h2>讀取文字練習檔</h2><div class="code-head"><span>Python</span><button data-copy="example-1">複製程式碼</button></div><pre><code id="example-1">from pathlib import Path
+
+file_path = Path(&quot;practice.txt&quot;)
+text = file_path.read_text(encoding=&quot;utf-8&quot;)
+print(text)</code></pre><div class="explanations"><section><h3><code>from pathlib import Path</code></h3><p>from 指來源模組，import 指要使用的名稱。pathlib 是 Python 標準函式庫，不需另裝套件。</p></section><section><h3><code>Path(&quot;practice.txt&quot;)</code></h3><p>建立路徑物件，尚未讀檔。相對路徑從工作目錄尋找；網站已準備這個檔案，電腦版需自己建立。</p></section><section><h3><code>file_path.read_text(encoding=&quot;utf-8&quot;)</code></h3><p>句點取得 read_text 方法，() 呼叫它。encoding 是參數名稱，utf-8 是解碼方式。結果是字串。</p></section><section><h3><code>print(text)</code></h3><p>顯示讀到的內容；若檔案不存在，前一行就會出現 FileNotFoundError。</p></section></div><div class="exercise"><span>換你動手</span><p>將路徑故意改成 missing.txt，觀察錯誤後改回。</p></div><details><summary>對照範例輸出</summary><pre>這是我的第一份文字資料。</pre><p>改寫程式後輸出可能不同；請先預測，再執行與解釋。</p></details></section><section class="checkpoint"><span>理解檢查</span><h2>Path 物件與檔案內容是同一個東西嗎？</h2><p>用自己的話回答，再試著改一個條件或一筆資料。能說明「為什麼」，比只得到相同輸出更重要。</p><a class="button" href="../examples/2026-12-08.zip">下載本篇程式與教學資料</a></section><section class="sources"><h2>延伸閱讀與來源</h2><ul><li><a href="https://docs.python.org/zh-tw/3/tutorial/" target="_blank" rel="noopener">Python 官方教學</a></li><li><a href="https://docs.python.org/3/library/" target="_blank" rel="noopener">Python 標準函式庫</a></li></ul><p>教學示例與解說為本站整理；Kaggle 正式練習須自行加入競賽、閱讀規則並使用官方資料。網站示意輸出不是競賽成績。</p></section><a class="previous" href="2026-12-06.html">前一篇：字典與欄位</a></main>
+<footer><p>從看懂一行程式，到能說明每一次判斷。</p><p>本站記錄每日公開教材更新，不代表任何個人已完成或掌握。範例資料皆為教學示意。</p><a href="../feed.xml">RSS 訂閱</a></footer>
+<div id="copy-status" role="status" aria-live="polite"></div><script src="../app.js?v=20261204-events1"></script></body></html>
