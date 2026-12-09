@@ -235,5 +235,62 @@
         }
       ]
     }
+  },
+  {
+    "date": "2026-12-09",
+    "number": 6,
+    "kind": "public_teaching_update",
+    "unit": {
+      "id": "unit-006",
+      "title": "從 JSON 讀取詞彙資料",
+      "topic": "json.loads · 巢狀資料",
+      "track": "Python 基礎",
+      "minutes": 10,
+      "blocks": [
+        {
+          "title": "從 JSON 取得詞彙",
+          "code": "import json\nfrom pathlib import Path\n\nfile_path = Path(\"words.json\")\ntext = file_path.read_text(encoding=\"utf-8\")\npayload = json.loads(text)\nwords = payload[\"data\"]\nprint(\"詞彙筆數:\", len(words))\nprint(\"第一個詞:\", words[0][\"word\"])",
+          "notes": [
+            [
+              "import json / from pathlib import Path",
+              "匯入 JSON 解析工具及路徑工具，兩者均為標準函式庫。"
+            ],
+            [
+              "file_path 與 text",
+              "Path 建立位置，再由 read_text 取得字串。網站使用教學版 words.json，不是你原專案的真實資料。"
+            ],
+            [
+              "payload = json.loads(text)",
+              "loads 將 JSON 字串解析成 Python 資料；這份範例最外層是字典。JSON 不是 Python 字典本身，而是文字格式。"
+            ],
+            [
+              "words = payload[\"data\"]",
+              "取得 data 對應的串列，串列每筆都是含 word 和 category 的字典。"
+            ],
+            [
+              "兩個 print(...)",
+              "逗號把標題及值作為不同參數交給 print，預設用空格分隔。len 得筆數，索引和鍵取得第一筆詞。"
+            ],
+            [
+              "與原本 lesson01.py 的關係",
+              "流程相同：路徑 → 文字 → 解析 → 取資料 → 顯示。原檔案的資料結構仍需核對；在本機可將 Path 改回原本 Windows 路徑。"
+            ]
+          ],
+          "task": "顯示第二筆的 category。下載資料後，也可在 VS Code 重做。",
+          "expected": "詞彙筆數: 6\n第一個詞: Python"
+        }
+      ],
+      "check": "file_path、text、payload、words 各保存什麼？",
+      "sources": [
+        {
+          "title": "Python 官方教學",
+          "url": "https://docs.python.org/zh-tw/3/tutorial/"
+        },
+        {
+          "title": "Python 標準函式庫",
+          "url": "https://docs.python.org/3/library/"
+        }
+      ]
+    }
   }
 ]
