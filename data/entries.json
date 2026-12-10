@@ -292,5 +292,54 @@
         }
       ]
     }
+  },
+  {
+    "date": "2026-12-10",
+    "number": 7,
+    "kind": "public_teaching_update",
+    "unit": {
+      "id": "unit-007",
+      "title": "用迴圈走訪資料",
+      "topic": "for · in · 縮排",
+      "track": "Python 基礎",
+      "minutes": 8,
+      "blocks": [
+        {
+          "title": "逐筆列出詞彙",
+          "code": "words = [\"Python\", \"SQL\", \"pandas\"]\nfor word in words:\n    print(\"詞彙:\", word)\nprint(\"讀取完畢\")",
+          "notes": [
+            [
+              "words = [...]",
+              "準備三個字串，for 會依原本順序取得它們。"
+            ],
+            [
+              "for word in words:",
+              "for 表示重複，in 指資料來源。每輪把一個元素交給 word，冒號開始區塊。word 是自己取的名稱。"
+            ],
+            [
+              "    print(\"詞彙:\", word)",
+              "四個空格縮排表示這行屬於迴圈。三筆元素，所以執行三次。"
+            ],
+            [
+              "print(\"讀取完畢\")",
+              "回到最左邊，代表離開迴圈，僅在全部跑完後執行一次。"
+            ]
+          ],
+          "task": "新增 ETL，觀察最後一句會顯示幾次。",
+          "expected": "詞彙: Python\n詞彙: SQL\n詞彙: pandas\n讀取完畢"
+        }
+      ],
+      "check": "把最後一句也縮排，會發生什麼改變？",
+      "sources": [
+        {
+          "title": "Python 官方教學",
+          "url": "https://docs.python.org/zh-tw/3/tutorial/"
+        },
+        {
+          "title": "Python 標準函式庫",
+          "url": "https://docs.python.org/3/library/"
+        }
+      ]
+    }
   }
 ]
