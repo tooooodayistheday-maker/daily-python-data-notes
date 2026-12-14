@@ -1,0 +1,92 @@
+[
+  {
+    "id": "words",
+    "title": "詞彙資料分析工具",
+    "summary": "把Python基礎串起來：讀JSON、清理、搜尋、分類統計與CSV匯出。",
+    "outcome": "能做出一份詞彙報表，並解釋每一步資料如何改變。",
+    "unit_ids": [
+      "unit-001",
+      "unit-002",
+      "unit-003",
+      "unit-004",
+      "unit-005",
+      "unit-006",
+      "unit-007",
+      "unit-008",
+      "unit-009",
+      "unit-010",
+      "unit-011",
+      "unit-012",
+      "unit-013",
+      "unit-014",
+      "unit-015",
+      "unit-016"
+    ]
+  },
+  {
+    "id": "leetcode",
+    "title": "LeetCode Python解題",
+    "summary": "從讀題與中文解題計畫開始，比較直覺解、資料結構與優化。",
+    "outcome": "能自行寫解法、測邊界並說明時間與空間複雜度。",
+    "unit_ids": [
+      "lc-217-set",
+      "lc-001-brute",
+      "lc-001-hash"
+    ]
+  },
+  {
+    "id": "netflix",
+    "title": "Netflix資料探索與圖表",
+    "summary": "練習清理、上架年份統計、類型圖表與簡介文字雲。",
+    "outcome": "能先定義統計規則，再呈現圖表並說明資料限制。",
+    "unit_ids": []
+  },
+  {
+    "id": "automation",
+    "title": "讀懂自動化與安全補跑",
+    "summary": "認識Windows排程器、啟動腳本與Python分工，追查日誌和成果收據。",
+    "outcome": "能區分程序結束、內容發布與通知完成，知道何時先查證。",
+    "unit_ids": [
+      "unit-015",
+      "workflow-evidence",
+      "workflow-retry"
+    ]
+  },
+  {
+    "id": "logs",
+    "title": "排程執行紀錄分析器",
+    "summary": "使用人造日誌分析成功率、失敗次數、耗時與任務差異。",
+    "outcome": "能產出日誌報表，辨認未知狀態與異常耗時。",
+    "unit_ids": [
+      "unit-017",
+      "unit-018",
+      "unit-019",
+      "unit-020",
+      "unit-021"
+    ]
+  },
+  {
+    "id": "sqlite",
+    "title": "JSON到SQLite資料流程",
+    "summary": "清理JSON、參數化寫入資料庫，再用SQL篩選、分組與匯出。",
+    "outcome": "能建立可重跑的資料流程，理解主鍵、去重與驗證。",
+    "unit_ids": [
+      "unit-022",
+      "unit-023",
+      "unit-024",
+      "unit-025",
+      "unit-026"
+    ]
+  },
+  {
+    "id": "kaggle",
+    "title": "Kaggle三個入門專案",
+    "summary": "Titanic、House Prices、Spaceship Titanic：觀察資料、建立基準、驗證與提交格式。",
+    "outcome": "能走完比賽流程、解釋方法；實際提交後才取得平台分數。",
+    "unit_ids": [
+      "unit-027",
+      "unit-028",
+      "unit-029"
+    ]
+  }
+]
