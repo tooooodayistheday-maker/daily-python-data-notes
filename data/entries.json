@@ -341,5 +341,54 @@
         }
       ]
     }
+  },
+  {
+    "date": "2026-12-14",
+    "number": 8,
+    "kind": "public_teaching_update",
+    "unit": {
+      "id": "unit-008",
+      "title": "條件判斷與搜尋",
+      "topic": "if · in · lower()",
+      "track": "Python 基礎",
+      "minutes": 8,
+      "blocks": [
+        {
+          "title": "找出包含關鍵字的詞",
+          "code": "words = [\"Python\", \"SQL\", \"pandas\"]\nkeyword = \"p\"\nfor word in words:\n    if keyword.lower() in word.lower():\n        print(word)",
+          "notes": [
+            [
+              "keyword = \"p\"",
+              "用變數保存查詢文字，之後只改這一行就能換查詢條件。"
+            ],
+            [
+              "for word in words:",
+              "外層迴圈依序處理三個詞。"
+            ],
+            [
+              "if keyword.lower() in word.lower():",
+              "if 判斷條件；lower() 回傳小寫字串，不會修改原字串。in 在字串間檢查是否包含。條件為真才進入區塊。"
+            ],
+            [
+              "        print(word)",
+              "這行在 for 與 if 的兩層區塊中，共縮排八個空格。顯示原始大小寫的 word。"
+            ]
+          ],
+          "task": "把 keyword 改成 SQL，再改成不存在的 xyz，解釋結果。",
+          "expected": "Python\npandas"
+        }
+      ],
+      "check": "為何 Python 可以符合小寫 p？",
+      "sources": [
+        {
+          "title": "Python 官方教學",
+          "url": "https://docs.python.org/zh-tw/3/tutorial/"
+        },
+        {
+          "title": "Python 標準函式庫",
+          "url": "https://docs.python.org/3/library/"
+        }
+      ]
+    }
   }
 ]
