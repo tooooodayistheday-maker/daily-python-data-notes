@@ -390,5 +390,65 @@
         }
       ]
     }
+  },
+  {
+    "date": "2026-12-15",
+    "number": 9,
+    "kind": "public_teaching_update",
+    "unit": {
+      "id": "unit-009",
+      "title": "收集搜尋結果",
+      "topic": "append() · 空串列",
+      "track": "Python 基礎",
+      "minutes": 8,
+      "blocks": [
+        {
+          "title": "保留結果，再計算數量",
+          "code": "words = [\"Python\", \"SQL\", \"pandas\"]\nmatches = []\nfor word in words:\n    if \"p\" in word.lower():\n        matches.append(word)\nprint(matches)\nprint(\"符合筆數:\", len(matches))",
+          "notes": [
+            [
+              "matches = []",
+              "建立空串列，放在迴圈之前，因此整個搜尋只初始化一次。"
+            ],
+            [
+              "for / if",
+              "逐筆檢查詞彙是否包含 p，僅通過條件的元素才會被保存。"
+            ],
+            [
+              "matches.append(word)",
+              "append 將一個元素加入既有串列尾端。不要寫 matches = matches.append(word)，因為 append 的回傳值是 None。"
+            ],
+            [
+              "兩個 print",
+              "迴圈結束後印出累積結果與長度；沒有符合項目時會得到 [] 與 0。"
+            ]
+          ],
+          "task": "改成找 s，先猜測 matches 最後的內容。",
+          "expected": "['Python', 'pandas']\n符合筆數: 2"
+        }
+      ],
+      "check": "若把 matches = [] 放進迴圈，會失去什麼？",
+      "sources": [
+        {
+          "title": "Python 官方教學",
+          "url": "https://docs.python.org/zh-tw/3/tutorial/"
+        },
+        {
+          "title": "Python 標準函式庫",
+          "url": "https://docs.python.org/3/library/"
+        }
+      ],
+      "writing_plan": {
+        "goal": "我要從詞彙清單找出包含指定文字的詞，留下結果，稍後還能統計或使用。",
+        "steps": [
+          "先準備關鍵字與詞彙清單，再準備空的結果串列。",
+          "依序讀每個詞；確認符合搜尋條件才收進結果。",
+          "全部檢查完後再顯示結果。"
+        ],
+        "rules": "這次以文字包含判斷；大小寫是否相同，必須先定義並與實際程式一致。沒有找到時回傳空串列，不憑空補一個答案。",
+        "example": "清單是Python、SQL，關鍵字是p。若忽略大小寫，應只收進Python；若改成不存在的xyz，應得到空串列。",
+        "change_impact": "若從「包含」改成「完全相同」，要改比較條件與測試；保存結果的步驟仍可沿用。"
+      }
+    }
   }
 ]
