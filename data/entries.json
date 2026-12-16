@@ -450,5 +450,80 @@
         "change_impact": "若從「包含」改成「完全相同」，要改比較條件與測試；保存結果的步驟仍可沿用。"
       }
     }
+  },
+  {
+    "date": "2026-12-16",
+    "number": 10,
+    "kind": "public_teaching_update",
+    "unit": {
+      "id": "unit-010",
+      "title": "把搜尋寫成函式",
+      "topic": "def · 參數 · return",
+      "track": "Python 基礎",
+      "minutes": 12,
+      "blocks": [
+        {
+          "title": "重複使用相同邏輯",
+          "code": "def search_words(words, keyword):\n    matches = []\n    for word in words:\n        if keyword.lower() in word.lower():\n            matches.append(word)\n    return matches\n\nresult = search_words([\"Python\", \"SQL\", \"pandas\"], \"p\")\nprint(result)",
+          "notes": [
+            [
+              "def search_words(words, keyword):",
+              "def 定義函式，後面是名稱與兩個參數。定義時先記住這段工作，呼叫時才執行函式內部。"
+            ],
+            [
+              "matches / for / if / append",
+              "把上一堂的搜尋步驟放到函式中。words 與 keyword 的值由每次呼叫提供，matches 是這次呼叫自己的區域變數。"
+            ],
+            [
+              "    return matches",
+              "return 把結果交還給呼叫者並結束函式。這行與 for 同一層，所以整個迴圈結束後才回傳。"
+            ],
+            [
+              "result = search_words(...)",
+              "依順序把串列、\"p\" 交給兩個參數；將回傳的串列指派給 result。print 再顯示它。"
+            ]
+          ],
+          "task": "呼叫函式第二次改查 SQL，不要複製整段搜尋邏輯。",
+          "expected": "['Python', 'pandas']"
+        }
+      ],
+      "check": "return 和 print 的用途有何不同？",
+      "sources": [
+        {
+          "title": "Python 官方教學",
+          "url": "https://docs.python.org/zh-tw/3/tutorial/"
+        },
+        {
+          "title": "Python 標準函式庫",
+          "url": "https://docs.python.org/3/library/"
+        }
+      ],
+      "threads_lesson": {
+        "concept": "函式接收輸入、執行工作，再把結果交回。先用內建函式 len 練習「呼叫與接住回傳值」；完整搜尋函式的 def 與 return 放在延伸教材。",
+        "code": "words = [\"Python\", \"SQL\"]\nresult = len(words)\nprint(result)\nprint(len([]))",
+        "output": "2\n0",
+        "explanations": [
+          "words = [...] 把兩筆字串放進串列；方括號表示串列。",
+          "len(words) 用括號呼叫內建函式，把 words 當作引數；回傳元素個數，= 再把它指派給 result。",
+          "print(result) 顯示接住的數字 2；print(len([])) 先計算空串列長度，再顯示 0。"
+        ],
+        "mistake": "len 回傳數字，print 負責顯示；兩者用途不同。呼叫函式需要括號。這裡尚未自行定義函式；網站範例再用 def 和 return 包裝搜尋。",
+        "exercise": "先猜加入 pandas 後的輸出，再手打執行。第一個數字應變成多少？空串列的結果會改變嗎？"
+      },
+      "writing_plan": {
+        "goal": "把不分大小寫的搜尋包成可重複呼叫的函式；輸入字串串列與關鍵字，輸出符合的原字串串列。",
+        "steps": [
+          "先建立本次呼叫專用的空結果串列。",
+          "逐筆取詞，把詞與關鍵字轉小寫後判斷是否包含。",
+          "符合就保留原字串；全部檢查後回傳，再由呼叫者顯示。"
+        ],
+        "rules": [
+          "輸入均為字串；保留原順序、原大小寫與重複資料，不修改原串列。",
+          "空串列回傳空串列；空關鍵字符合所有字串。年份與缺值不在本例輸入範圍。"
+        ],
+        "example": "正常：Python、SQL、pandas 查 p 得到 Python、pandas。邊界：空串列查 p 得到 []。先口述並猜答案，再手打測試。",
+        "change_impact": "若改成完全相等，需改包含判斷、預期輸出及邊界測試；函式介面仍可保留。"
+      }
+    }
   }
 ]
