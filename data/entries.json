@@ -525,5 +525,100 @@
         "change_impact": "若改成完全相等，需改包含判斷、預期輸出及邊界測試；函式介面仍可保留。"
       }
     }
+  },
+  {
+    "date": "2026-12-17",
+    "number": 11,
+    "kind": "public_teaching_update",
+    "unit": {
+      "id": "lc-217-set",
+      "title": "LeetCode 217｜有沒有重複？從串列認識集合",
+      "topic": "Contains Duplicate · set · 長度比較",
+      "track": "LeetCode · Python 解題",
+      "minutes": 18,
+      "prerequisites": [
+        "unit-010"
+      ],
+      "blocks": [
+        {
+          "title": "先猜答案：重複的是數值，不是位置",
+          "code": "nums = [5, 8, 5]\nunique = set(nums)\nprint(len(nums))\nprint(len(unique))",
+          "notes": [
+            [
+              "題意與輸入輸出",
+              "給一串整數，只要有數值出現不只一次，就回傳 True；全都不同則回傳 False。完整規格以官方題目為準；這裡用自製小例子解釋。"
+            ],
+            [
+              "先動手",
+              "位置0和位置2不同，但都放5。先在紙上圈出重複，再想程式怎麼記得「看過什麼」。"
+            ],
+            [
+              "set(nums)",
+              "集合只保留不同元素；len(nums)數原本幾筆，len(unique)數不同值幾種。不要依賴集合顯示的元素順序。"
+            ]
+          ],
+          "task": "改成 [5, 8, 2]，先猜兩個長度，再執行。",
+          "expected": "3\n2"
+        },
+        {
+          "title": "完整 Python 解法與本機測試",
+          "code": "class Solution:\n    def containsDuplicate(self, nums):\n        return len(set(nums)) != len(nums)\n\nprint(Solution().containsDuplicate([5, 8, 5]))\nprint(Solution().containsDuplicate([5, 8, 2]))",
+          "notes": [
+            [
+              "class Solution / self",
+              "LeetCode用Solution類別包住方法。self代表方法所屬物件；按Run時平台代入nums。方法本身用return交回布林值，print只是下方的本機示範。"
+            ],
+            [
+              "!= / return",
+              "!=比較兩邊不相等；集合長度縮小，代表至少有重複。return回傳判斷，不要把True寫成字串。"
+            ],
+            [
+              "複雜度與選擇",
+              "一般雜湊情況預期時間O(n)、額外空間O(n)，集合需記錄不同值。這是平均情況分析，不是所有雜湊碰撞下的最壞時間保證。"
+            ],
+            [
+              "邊界與提交",
+              "測一個元素、全部相同、負數，以及最後一筆才重複。送LeetCode時只貼class Solution與方法，刪除底下print；本機測試不等於平台已Accepted。"
+            ]
+          ],
+          "task": "不用集合，先用兩層迴圈寫出另一種解法，再比較為什麼可能做O(n²)次檢查。",
+          "expected": "True\nFalse"
+        }
+      ],
+      "check": "為何比較兩種長度就能證明有重複？如果數值改成不能直接放進集合的物件，要先問什麼？",
+      "sources": [
+        {
+          "title": "LeetCode 官方題目（完整條件與提交介面）",
+          "url": "https://leetcode.com/problems/contains-duplicate/description/"
+        },
+        {
+          "title": "Python 官方資料結構教學",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html#sets"
+        }
+      ],
+      "threads_lesson": {
+        "concept": "LeetCode 217 練的是判斷有沒有重複。先看原本幾筆，再看不同值有幾種：集合會把重複整數合併。",
+        "code": "nums = [5, 8, 5]\nprint(len(nums))\nprint(len(set(nums)))\nprint(len(set(nums)) != len(nums))",
+        "output": "3\n2\nTrue",
+        "explanations": [
+          "len(nums)算原始元素數。",
+          "set(nums)保留不同整數，這裡只有兩種。",
+          "!=表示不相等，長度不同就有重複。"
+        ],
+        "mistake": "集合的顯示順序不能當成原始位置；本題只問布林值，不要求回傳重複的位置。",
+        "exercise": "改成 [5, 8, 2]，先猜最後會是True還是False。"
+      },
+      "writing_plan": {
+        "goal": "我要判斷整數清單是否出現重複，不需要知道重複的位置。",
+        "steps": [
+          "先數原始清單幾筆。",
+          "把數值放進只保留不同值的集合，再數有幾種。",
+          "如果數量變少，就回傳True；否則回傳False。"
+        ],
+        "rules": "重複指相同數值，不是位置相同；回傳布林值，不是文字。",
+        "example": "[5,8,5]有重複，答案True；[5,8,2]沒有，答案False。",
+        "change_impact": "若改成找出所有重複位置，只有集合長度就不夠，必須保留原始位置或計數資訊。"
+      }
+    }
   }
 ]
