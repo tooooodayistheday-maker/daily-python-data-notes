@@ -620,5 +620,58 @@
         "change_impact": "若改成找出所有重複位置，只有集合長度就不夠，必須保留原始位置或計數資訊。"
       }
     }
+  },
+  {
+    "date": "2026-12-18",
+    "number": 12,
+    "kind": "public_teaching_update",
+    "unit": {
+      "id": "unit-011",
+      "title": "清理空白、空值與重複",
+      "topic": "strip() · set · continue",
+      "track": "Python 基礎",
+      "minutes": 12,
+      "blocks": [
+        {
+          "title": "留下乾淨的詞彙",
+          "code": "raw_words = [\"Python\", \" SQL \", \"\", \"Python\"]\ncleaned = []\nseen = set()\nfor raw in raw_words:\n    word = raw.strip()\n    if word == \"\" or word in seen:\n        continue\n    cleaned.append(word)\n    seen.add(word)\nprint(cleaned)",
+          "notes": [
+            [
+              "cleaned = [] / seen = set()",
+              "cleaned 保留清理後的順序；seen 是集合，追蹤已見過的詞。空集合用 set() 建立，{} 是空字典。"
+            ],
+            [
+              "word = raw.strip()",
+              "strip() 回傳去掉頭尾空白的字串，內部空格不會移除。"
+            ],
+            [
+              "if word == \"\" or word in seen:",
+              "== 比較是否相等；空字串代表缺少詞彙。or 代表任一條件成立就進入區塊。此處重複判定區分大小寫。"
+            ],
+            [
+              "continue",
+              "跳過這一輪剩餘的程式，直接處理下一筆。此處不會把空字串或重複詞加入結果。"
+            ],
+            [
+              "append / add / print",
+              "串列使用 append，集合使用 add；同時更新結果和已見紀錄。最後顯示清理結果。"
+            ]
+          ],
+          "task": "加入 \"   \"、\"SQL\"、\"python\"，說明哪些被保留及原因。",
+          "expected": "['Python', 'SQL']"
+        }
+      ],
+      "check": "為什麼判斷重複之前，先去掉空白？",
+      "sources": [
+        {
+          "title": "Python 官方教學",
+          "url": "https://docs.python.org/zh-tw/3/tutorial/"
+        },
+        {
+          "title": "Python 標準函式庫",
+          "url": "https://docs.python.org/3/library/"
+        }
+      ]
+    }
   }
 ]
