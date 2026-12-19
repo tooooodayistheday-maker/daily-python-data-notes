@@ -673,5 +673,58 @@
         }
       ]
     }
+  },
+  {
+    "date": "2026-12-19",
+    "number": 13,
+    "kind": "public_teaching_update",
+    "unit": {
+      "id": "unit-012",
+      "title": "累積分類統計",
+      "topic": "dict.get() · 計數",
+      "track": "Python 基礎",
+      "minutes": 10,
+      "blocks": [
+        {
+          "title": "每個分類有幾筆？",
+          "code": "rows = [\n    {\"word\": \"Python\", \"category\": \"語言\"},\n    {\"word\": \"SQL\", \"category\": \"語言\"},\n    {\"word\": \"pandas\", \"category\": \"分析\"},\n]\ncounts = {}\nfor row in rows:\n    category = row[\"category\"]\n    counts[category] = counts.get(category, 0) + 1\nprint(counts)",
+          "notes": [
+            [
+              "rows = [...]",
+              "跨行串列包含三筆字典，每行末尾逗號分隔元素；最後一筆的尾逗號也合法。"
+            ],
+            [
+              "counts = {}",
+              "建立空字典，用分類名稱作為鍵，數量作為值。"
+            ],
+            [
+              "category = row[\"category\"]",
+              "每輪取目前這筆資料的分類字串。"
+            ],
+            [
+              "counts.get(category, 0) + 1",
+              "get 在鍵已存在時取舊值，否則用預設值 0。加 1 後重新指派給該分類。"
+            ],
+            [
+              "print(counts)",
+              "語言先被計算兩次得到 2，分析一次得到 1。統計結果保存於字典。"
+            ]
+          ],
+          "task": "新增一筆分析類別，確認分析變成 2。",
+          "expected": "{'語言': 2, '分析': 1}"
+        }
+      ],
+      "check": "直接寫 counts[category] + 1，第一次會出現什麼錯誤？",
+      "sources": [
+        {
+          "title": "Python 官方教學",
+          "url": "https://docs.python.org/zh-tw/3/tutorial/"
+        },
+        {
+          "title": "Python 標準函式庫",
+          "url": "https://docs.python.org/3/library/"
+        }
+      ]
+    }
   }
 ]
