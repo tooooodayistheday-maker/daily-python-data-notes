@@ -726,5 +726,105 @@
         }
       ]
     }
+  },
+  {
+    "date": "2026-12-20",
+    "number": 14,
+    "kind": "public_teaching_update",
+    "unit": {
+      "id": "lc-001-brute",
+      "title": "LeetCode 1｜兩數之和：先用最直覺的方法",
+      "topic": "Two Sum · 索引 · 暴力枚舉",
+      "track": "LeetCode · Python 解題",
+      "minutes": 18,
+      "prerequisites": [
+        "unit-012"
+      ],
+      "blocks": [
+        {
+          "title": "先把題意翻成可檢查的條件",
+          "code": "nums = [4, 9, 12]\ni, j = 0, 1\nprint(nums[i] + nums[j])\nprint([i, j])",
+          "notes": [
+            [
+              "題意",
+              "找兩個不同位置，使數值相加等於target；回傳的是位置。官方題目保證唯一解，且同一個位置不能重用。"
+            ],
+            [
+              "自製例子",
+              "目標13可以由4和9組成，所以答案位置是0和1；不是把[4, 9]當答案。"
+            ],
+            [
+              "先預測",
+              "另看nums=[6, 6]、target=12：若把第二個6換成7，能不能重用第一個位置湊出12？"
+            ]
+          ],
+          "task": "將i改成1、j改成2，先猜兩行輸出。",
+          "expected": "13\n[0, 1]"
+        },
+        {
+          "title": "枚舉不同位置，再提早回傳",
+          "code": "class Solution:\n    def twoSum(self, nums, target):\n        for i in range(len(nums)):\n            for j in range(i + 1, len(nums)):\n                if nums[i] + nums[j] == target:\n                    return [i, j]\n        return []\n\nprint(Solution().twoSum([4, 9, 12], 13))\nprint(Solution().twoSum([6, 6], 12))",
+          "notes": [
+            [
+              "range(len(nums))",
+              "i依序取得0到長度減1，位置從0開始；len提供元素個數。"
+            ],
+            [
+              "range(i + 1, len(nums))",
+              "j只從i後面開始，排除同一位置，也不必把同一對反過來重做。"
+            ],
+            [
+              "if / return",
+              "==檢查總和；找到後用return離開整個方法。class Solution是平台包裝，print只是本機測試。"
+            ],
+            [
+              "複雜度",
+              "最多檢查n(n−1)/2對，最壞時間O(n²)；除了回傳結果外，額外空間O(1)。"
+            ],
+            [
+              "測試與保證",
+              "相同值在不同位置可以用，例如兩個6。空答案[]是延伸防護，官方有效輸入不會無解；本機測試不表示平台Accepted。提交時刪除print。"
+            ]
+          ],
+          "task": "手算 [1, 5, 8, 10]，target=18，列出程式檢查到答案前走過的每一對位置。",
+          "expected": "[0, 1]\n[0, 1]"
+        }
+      ],
+      "check": "為什麼j從i+1開始？如何證明每組不同位置都有檢查到，又不重用同一元素？",
+      "sources": [
+        {
+          "title": "LeetCode 官方題目（完整條件與提交介面）",
+          "url": "https://leetcode.com/problems/two-sum/description/"
+        },
+        {
+          "title": "Python 官方資料結構教學",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries"
+        }
+      ],
+      "threads_lesson": {
+        "concept": "LeetCode Two Sum要回傳兩個位置，而不是兩個值。先從一對位置學會檢查條件，再在網站看完整枚舉。",
+        "code": "nums = [4, 9, 12]\ntarget = 13\ni, j = 0, 1\nprint(nums[i] + nums[j] == target)\nprint([i, j])",
+        "output": "True\n[0, 1]",
+        "explanations": [
+          "第1行建立串列；第2行把目標總和13交給target。",
+          "第3行把位置0、1分別交給i、j；索引從0開始。",
+          "第4行取出兩個位置的值相加，用==比較目標並印出True；=才是指派。",
+          "第5行印出位置[i, j]，答案不是數值[4, 9]。"
+        ],
+        "mistake": "同一位置不能用兩次，但兩個不同位置剛好有同樣數值是可以的。",
+        "exercise": "改成nums=[6, 6]與target=12，先猜[0, 1]是否合法。"
+      },
+      "writing_plan": {
+        "goal": "我要找兩個不同位置，讓那兩個數相加等於目標，最後交回位置。",
+        "steps": [
+          "固定一個位置，依序檢查它後面的其他位置。",
+          "每次計算兩個數的總和，和目標比較。",
+          "符合時立刻回傳這對位置。"
+        ],
+        "rules": "不可重用同一位置；不同位置可以放相同數值。題目保證唯一有效答案。",
+        "example": "[4,9,12]、目標13，應回傳[0,1]，不是[4,9]；[6,6]、目標12也有答案。",
+        "change_impact": "若改成找全部配對，不能找到第一對就return，還要定義重複答案如何處理。"
+      }
+    }
   }
 ]
