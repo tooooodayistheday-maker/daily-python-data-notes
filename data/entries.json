@@ -826,5 +826,110 @@
         "change_impact": "若改成找全部配對，不能找到第一對就return，還要定義重複答案如何處理。"
       }
     }
+  },
+  {
+    "date": "2026-12-21",
+    "number": 15,
+    "kind": "public_teaching_update",
+    "unit": {
+      "id": "lc-001-hash",
+      "title": "LeetCode 1｜少找一次：用字典記住看過的值",
+      "topic": "Two Sum · dict · 補數",
+      "track": "LeetCode · Python 解題",
+      "minutes": 18,
+      "prerequisites": [
+        "lc-001-brute"
+      ],
+      "blocks": [
+        {
+          "title": "不用反覆找：先問還差多少",
+          "code": "target = 13\nvalue = 9\nseen = {4: 0}\nneed = target - value\nprint(need)\nprint(need in seen)\nprint(seen[need])",
+          "notes": [
+            [
+              "補數",
+              "已拿到9，要湊13，還差4；need=target-value把搜尋另一個數的問題寫清楚。"
+            ],
+            [
+              "字典方向",
+              "seen的鍵是看過的數值，值是該數的索引。4:0表示先前在位置0看過4，不是反過來。"
+            ],
+            [
+              "in與[]",
+              "in先問鍵是否存在；確認存在才能用seen[need]取位置，否則可能KeyError。"
+            ]
+          ],
+          "task": "改成value=12，先猜need與in的結果；不要在不存在時直接查字典。",
+          "expected": "4\nTrue\n0"
+        },
+        {
+          "title": "先查再存，避免拿自己配自己",
+          "code": "class Solution:\n    def twoSum(self, nums, target):\n        seen = {}\n        for i, value in enumerate(nums):\n            need = target - value\n            if need in seen:\n                return [seen[need], i]\n            seen[value] = i\n        return []\n\nprint(Solution().twoSum([4, 9, 12], 13))\nprint(Solution().twoSum([6, 6], 12))",
+          "notes": [
+            [
+              "seen = {}",
+              "建立這次呼叫專用的空字典；不和下一次題目共用。"
+            ],
+            [
+              "enumerate(nums)",
+              "每輪同時取得位置i與數值value，少寫手動計數器。"
+            ],
+            [
+              "need in seen",
+              "只查以前出現的數；找到就回傳舊位置與現在的位置。"
+            ],
+            [
+              "seen[value] = i",
+              "查不到才存入。若先存，再查[6,6]的第一個6，就可能錯用同一位置。"
+            ],
+            [
+              "為何正確",
+              "處理第i個數前，字典只記得更早位置；因此配到的位置必不同。當答案中較後的位置到來，較前的位置已在字典。"
+            ],
+            [
+              "複雜度與測試",
+              "一般雜湊情況預期時間O(n)、額外空間O(n)，最壞碰撞不保證線性。測負數、重複值及最後才找到的答案。此為本機驗證，未替你登入提交。"
+            ]
+          ],
+          "task": "畫表格逐輪列出i、value、need、seen，比較暴力版；送平台時只貼類別與方法。",
+          "expected": "[0, 1]\n[0, 1]"
+        }
+      ],
+      "check": "若把存入字典移到查詢前，[6,6]與目標12會發生什麼？你能用一輪的表格證明嗎？",
+      "sources": [
+        {
+          "title": "LeetCode 官方題目（完整條件與提交介面）",
+          "url": "https://leetcode.com/problems/two-sum/description/"
+        },
+        {
+          "title": "Python 官方資料結構教學",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries"
+        }
+      ],
+      "threads_lesson": {
+        "concept": "Two Sum優化的關鍵是記得看過什麼。現在是9、目標13，就查以前有沒有4；字典同時保存4出現的位置。",
+        "code": "seen = {4: 0}\ntarget = 13\nvalue = 9\nneed = target - value\nprint(need in seen)\nprint(seen[need])",
+        "output": "True\n0",
+        "explanations": [
+          "第1行：seen用數值當鍵、索引當值；4: 0表示先前在位置0看過4。",
+          "第2、3行：target是目標總和13，value是目前讀到的數值9。",
+          "第4行：target - value算出補數4，交給need。",
+          "第5行：in檢查字典的鍵，4已存在，所以輸出True。",
+          "第6行：seen[need]取出4對應的舊索引0；這裡尚未顯示完整的兩個答案索引。"
+        ],
+        "mistake": "這段展示已知補數存在時的查詢；完整解法要先查再存，才不會重用目前的位置。若in得到False，直接用seen[need]查詢會出現KeyError。",
+        "exercise": "把value改成12，先暫時移除最後一行print(seen[need])，加入print(need)。預測補數及是否存在，再執行核對；為什麼不能直接查這個鍵？"
+      },
+      "writing_plan": {
+        "goal": "我要記住先前看過的數與位置，避免每次重新找整份清單。",
+        "steps": [
+          "從左到右讀取目前位置和數值。",
+          "算出距離目標還差多少，查以前是否看過這個數。",
+          "找到就回傳以前與現在的位置；找不到才記住目前值。"
+        ],
+        "rules": "一定先查再存，才能確保不拿現在的位置配自己。字典以數值為鍵、索引為值。",
+        "example": "目標13、目前9，還差4；字典若記錄4在位置0，就能配對。[6,6]用來檢查是否錯用同一位置。",
+        "change_impact": "若改成即時串流，需保留字典狀態；若有記憶體限制，還要重新評估儲存策略。"
+      }
+    }
   }
 ]
