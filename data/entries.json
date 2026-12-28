@@ -931,5 +931,82 @@
         "change_impact": "若改成即時串流，需保留字典狀態；若有記憶體限制，還要重新評估儲存策略。"
       }
     }
+  },
+  {
+    "date": "2026-12-28",
+    "number": 16,
+    "kind": "public_teaching_update",
+    "unit": {
+      "id": "unit-013",
+      "title": "將資料匯出成 CSV",
+      "topic": "with · open · DictWriter",
+      "track": "Python 基礎",
+      "minutes": 12,
+      "blocks": [
+        {
+          "title": "產生可以交付的檔案",
+          "code": "import csv\n\nrows = [{\"word\": \"Python\", \"category\": \"程式語言\"}]\nwith open(\"word_report.csv\", \"w\", encoding=\"utf-8-sig\", newline=\"\") as file:\n    writer = csv.DictWriter(file, fieldnames=[\"word\", \"category\"])\n    writer.writeheader()\n    writer.writerows(rows)\nprint(\"已產生 word_report.csv\")",
+          "notes": [
+            [
+              "import csv",
+              "使用標準函式庫 csv，幫忙處理逗號、引號和換行等格式，避免手工拼接出錯。"
+            ],
+            [
+              "with open(...) as file:",
+              "open 開檔，w 表示寫入並覆蓋同名檔；with 在區塊結束時關閉檔案，as file 為這個檔案物件命名。"
+            ],
+            [
+              "encoding=\"utf-8-sig\", newline=\"\"",
+              "utf-8-sig 帶 BOM，方便試算表軟體辨識中文字。newline=\"\" 讓 csv 模組處理換行，避免平台差異導致空白行。"
+            ],
+            [
+              "csv.DictWriter(file, fieldnames=[...])",
+              "建立字典資料的寫入器，fieldnames 指定輸出的欄位及順序，會使用每筆資料的對應鍵。"
+            ],
+            [
+              "writeheader() / writerows(rows)",
+              "先寫欄名，再寫所有資料列。網站將檔案放在本次執行的虛擬環境，執行後按輸出檔案下載。"
+            ]
+          ],
+          "task": "新增 SQL 這一筆，執行後下載 CSV，確認欄名與兩筆資料。",
+          "expected": "已產生 word_report.csv"
+        }
+      ],
+      "check": "覆寫和追加不同在哪？這堂的 w 做哪一種？",
+      "sources": [
+        {
+          "title": "Python 官方教學",
+          "url": "https://docs.python.org/zh-tw/3/tutorial/"
+        },
+        {
+          "title": "Python 標準函式庫",
+          "url": "https://docs.python.org/3/library/"
+        }
+      ],
+      "threads_lesson": {
+        "concept": "CSV 用列與欄交換資料。csv 模組會處理逗號和引號；先用記憶體中的文字緩衝區觀察格式，網站再練習寫成真正的檔案。",
+        "code": "import csv\nfrom io import StringIO\nbuffer = StringIO(newline=\"\")\nwriter = csv.writer(buffer, lineterminator=\"\\n\")\nwriter.writerow([\"word\", \"category\"])\nwriter.writerow([\"Python\", \"語言\"])\nprint(buffer.getvalue(), end=\"\")",
+        "output": "word,category\nPython,語言",
+        "explanations": [
+          "第1～2行：匯入 csv 與 StringIO；後者是可讀寫文字的記憶體緩衝區。",
+          "第3～4行：建立 buffer 與寫入器；newline=\"\" 讓 csv 處理換行，lineterminator=\"\\n\" 指定每列用換行字元結尾。",
+          "第5～6行：先寫欄名，再寫一筆資料；writerow 每次接收一列的欄位值。",
+          "第7行：getvalue() 取得全部文字；end=\"\" 避免 print 再補換行。這裡只顯示 CSV，尚未存檔。"
+        ],
+        "mistake": "不要直接用逗號拼字串：欄位本身也可能含逗號。這個短例沒有寫入硬碟；網站的 open(..., \"w\") 才會寫檔，且會覆蓋同名檔案。",
+        "exercise": "在 print 前再用 writer.writerow 寫入 [\"SQL\", \"查詢語言\"]。先猜輸出，再執行，確認有欄名和兩筆資料。"
+      },
+      "writing_plan": {
+        "goal": "將字典串列匯出為有欄名的 CSV，供試算表讀取；範例只使用教學資料。",
+        "steps": [
+          "先準備 rows 與欄位順序。",
+          "以明確編碼開檔，建立 DictWriter。",
+          "寫入欄名與資料，關閉後核對檔案內容。"
+        ],
+        "rules": "w 會覆蓋同名檔案；欄位固定為 word、category。空串列仍寫出欄名；資料含逗號時交由 csv 處理。",
+        "example": "一筆 Python 資料應有一列欄名與一列資料；加入 SQL 後應有兩筆資料，欄名只出現一次。",
+        "change_impact": "新增欄位時，要同步更新資料字典、fieldnames 與內容核對；若改成追加，還需避免重複寫入欄名。"
+      }
+    }
   }
 ]
