@@ -1008,5 +1008,71 @@
         "change_impact": "新增欄位時，要同步更新資料字典、fieldnames 與內容核對；若改成追加，還需避免重複寫入欄名。"
       }
     }
+  },
+  {
+    "date": "2026-12-29",
+    "number": 17,
+    "kind": "public_teaching_update",
+    "unit": {
+      "id": "unit-014",
+      "title": "讀懂錯誤與檢查資料",
+      "topic": "try · except · KeyError",
+      "track": "Python 基礎",
+      "minutes": 10,
+      "blocks": [
+        {
+          "title": "不要把錯誤默默吞掉",
+          "code": "row = {\"word\": \"Python\"}\ntry:\n    print(row[\"category\"])\nexcept KeyError as error:\n    print(\"缺少欄位:\", error)\nprint(\"檢查結束\")",
+          "notes": [
+            [
+              "row = {...}",
+              "這筆資料刻意只有 word，沒有 category，用來練習觀察缺欄位問題。"
+            ],
+            [
+              "try:",
+              "開始嘗試執行可能失敗的區塊；不是忽略所有錯誤。"
+            ],
+            [
+              "print(row[\"category\"])",
+              "因鍵不存在，這行發生 KeyError，跳到符合的 except 區塊。"
+            ],
+            [
+              "except KeyError as error:",
+              "只捕捉 KeyError，並以 error 取得錯誤資訊。其他錯誤不會被這個分支處理。"
+            ],
+            [
+              "兩個 print",
+              "第一個提供缺欄位訊息；最後一行離開 try / except，顯示檢查已結束。真實專案還需要定義要跳過、修正或停止。"
+            ]
+          ],
+          "task": "補上 category，再執行一次，觀察 except 是否仍會執行。",
+          "expected": "缺少欄位: 'category'\n檢查結束"
+        }
+      ],
+      "check": "為什麼不應直接 except: 然後什麼都不做？",
+      "sources": [
+        {
+          "title": "Python 官方教學",
+          "url": "https://docs.python.org/zh-tw/3/tutorial/"
+        },
+        {
+          "title": "Python 標準函式庫",
+          "url": "https://docs.python.org/3/library/"
+        }
+      ],
+      "threads_lesson": {
+        "concept": "缺少字典欄位時，用 row[\"category\"] 取值會產生 KeyError。先檢查鍵是否存在，能看清資料問題；這裡用不需縮排的短例觀察，完整教材再練習 try / except 處理例外。",
+        "code": "row = {\"word\": \"Python\"}\nprint(\"category\" in row)\nprint(row.get(\"category\", \"缺少 category 欄位\"))\nprint(row)",
+        "output": "False\n缺少 category 欄位\n{'word': 'Python'}",
+        "explanations": [
+          "第 1 行：建立只有 word 鍵的字典，刻意缺少 category。",
+          "第 2 行：in 檢查字典的鍵，找不到 category，因此顯示 False。",
+          "第 3 行：get 在鍵不存在時回傳指定的預設字串；本例沒有觸發或捕捉 KeyError。",
+          "第 4 行：顯示原字典，確認 get 沒有新增欄位。網站範例再用 try / except KeyError 顯示缺欄位訊息。"
+        ],
+        "mistake": "get 的預設值不會修好或補上資料；鍵存在而值為 None 時，也不會改用預設值。只捕捉預期的例外，別用空白 except 把所有錯誤藏起來。",
+        "exercise": "在第一行的字典補上 \"category\": \"程式語言\"，先預測再執行：檢查結果與取值各會變成什麼？接著在完整教材觀察補上欄位後 except 是否仍執行。"
+      }
+    }
   }
 ]
