@@ -1074,5 +1074,58 @@
         "exercise": "在第一行的字典補上 \"category\": \"程式語言\"，先預測再執行：檢查結果與取值各會變成什麼？接著在完整教材觀察補上欄位後 except 是否仍執行。"
       }
     }
+  },
+  {
+    "date": "2026-12-30",
+    "number": 18,
+    "kind": "public_teaching_update",
+    "unit": {
+      "id": "unit-015",
+      "title": "讀懂每日排程的程式入口",
+      "topic": "函式 · 日誌 · __name__",
+      "track": "Python 基礎",
+      "minutes": 12,
+      "blocks": [
+        {
+          "title": "模擬每日資料工作的骨架",
+          "code": "from datetime import datetime\n\ndef main():\n    print(\"開始:\", datetime.now().isoformat(timespec=\"seconds\"))\n    words = [\"Python\", \"SQL\"]\n    print(\"處理筆數:\", len(words))\n    print(\"結束\")\n\nif __name__ == \"__main__\":\n    main()",
+          "notes": [
+            [
+              "from datetime import datetime",
+              "匯入日期時間類別。這裡只是執行當下的時間，不代表設定了每天自動執行。"
+            ],
+            [
+              "def main():",
+              "main 是常用的入口函式名稱，將主要流程集中起來。名稱本身沒有自動排程功能。"
+            ],
+            [
+              "datetime.now().isoformat(timespec=\"seconds\")",
+              "取得執行環境當下的本地時間，再格式化到秒。沒有時區資訊；真實排程需另核對主機時區。"
+            ],
+            [
+              "words / print",
+              "模擬處理資料與輸出筆數，開始與結束訊息能幫助追蹤執行到哪一步。"
+            ],
+            [
+              "if __name__ == \"__main__\": / main()",
+              "直接執行 .py 時，__name__ 是 \"__main__\"，因此呼叫 main。被其他程式匯入時通常不會自動呼叫，方便重用及測試。"
+            ]
+          ],
+          "task": "新增一句「準備匯出」，放在你認為合適的位置，並說明順序。",
+          "expected": "開始: （依執行時間而定）\n處理筆數: 2\n結束"
+        }
+      ],
+      "check": "這份程式會自己每天執行嗎？還需要哪一層設定？",
+      "sources": [
+        {
+          "title": "Python 官方教學",
+          "url": "https://docs.python.org/zh-tw/3/tutorial/"
+        },
+        {
+          "title": "Python 標準函式庫",
+          "url": "https://docs.python.org/3/library/"
+        }
+      ]
+    }
   }
 ]
