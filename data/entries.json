@@ -1127,5 +1127,73 @@
         }
       ]
     }
+  },
+  {
+    "date": "2026-12-31",
+    "number": 19,
+    "kind": "public_teaching_update",
+    "unit": {
+      "id": "workflow-evidence",
+      "title": "讀懂排程成果：退出碼不是交付收據",
+      "topic": "排程閱讀 · 收據驗證 · 失敗排查",
+      "track": "讀懂自動化",
+      "minutes": 12,
+      "prerequisites": [
+        "unit-015"
+      ],
+      "blocks": [
+        {
+          "title": "只讀教學收據，不操作正式排程",
+          "code": "receipt = {\"exit_code\": 0, \"article_verified\": True, \"post_verified\": False, \"notice_sent\": False}\ncomplete = receipt[\"article_verified\"] and receipt[\"post_verified\"] and receipt[\"notice_sent\"]\nprint(\"程序結束碼:\", receipt[\"exit_code\"])\nprint(\"交付完成:\", complete)",
+          "notes": [
+            [
+              "先說清楚要檢查什麼",
+              "我要判斷一篇教材是否真的完成網站、貼文與通知；不能只看執行程式回傳0。這是自製教學收據，不連接任何真實帳號。"
+            ],
+            [
+              "exit_code",
+              "退出碼表示程序的執行結果；它沒有包含「文章是否為新版」或「貼文全文是否一致」的保證。"
+            ],
+            [
+              "and",
+              "三個布林條件都成立，這份教學契約才算完成；有一項False，complete就是False。實務可再增加日期、版本及內容指紋驗證。"
+            ],
+            [
+              "排查順序",
+              "先找此次啟動與結束時間，再看錯誤日誌、網站版本、發文識別碼與通知回條。結果不明和已確認失敗要分開。"
+            ],
+            [
+              "執行環境",
+              "Windows排程器決定啟動時機，VBS或PowerShell負責啟動與傳參數，Python處理內容。瀏覽器練習只讀模擬資料，不能啟動本機Windows排程。"
+            ]
+          ],
+          "task": "依序把post_verified與notice_sent改成True，先猜什麼時候complete才成立。",
+          "expected": "程序結束碼: 0\n交付完成: False"
+        }
+      ],
+      "check": "如果程序失敗，但文章已上線，你會把哪些狀態分開記錄？",
+      "sources": [
+        {
+          "title": "Python 官方 JSON 說明",
+          "url": "https://docs.python.org/3/library/json.html"
+        },
+        {
+          "title": "Python 程序結果與returncode（本課不啟動子程序）",
+          "url": "https://docs.python.org/3/library/subprocess.html"
+        }
+      ],
+      "threads_lesson": {
+        "concept": "程式正常結束和內容交付是兩件事。先定義哪些成果要確認，再分步保存收據。",
+        "code": "receipt = {\"article_verified\": True, \"post_verified\": False}\nprint(receipt[\"article_verified\"])\nprint(receipt[\"article_verified\"] and receipt[\"post_verified\"])",
+        "output": "True\nFalse",
+        "explanations": [
+          "第 1 行：建立教學字典，分開保存網站與貼文是否已核對；True 與 False 是布林值。",
+          "第 2 行：用字串鍵取出網站核對狀態，print 顯示 True。",
+          "第 3 行：and 要兩個條件都成立才得到 True；貼文狀態為 False，所以顯示 False。這裡沒有連線或真實發布。"
+        ],
+        "mistake": "尚未確認不是確定失敗；退出碼也不能替代貼文全文或網站版本核對。",
+        "exercise": "用自己的話列出網站、貼文和通知各需要什麼完成證據。"
+      }
+    }
   }
 ]
