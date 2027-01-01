@@ -1195,5 +1195,73 @@
         "exercise": "用自己的話列出網站、貼文和通知各需要什麼完成證據。"
       }
     }
+  },
+  {
+    "date": "2027-01-01",
+    "number": 20,
+    "kind": "public_teaching_update",
+    "unit": {
+      "id": "workflow-retry",
+      "title": "補跑也要有記憶：避免重複發布",
+      "topic": "安全補跑 · 去重 · 分步狀態",
+      "track": "讀懂自動化",
+      "minutes": 12,
+      "prerequisites": [
+        "unit-015"
+      ],
+      "blocks": [
+        {
+          "title": "只讀教學收據，不操作正式排程",
+          "code": "def next_step(receipt):\n    if receipt.get(\"post_verified\"):\n        return \"已確認發文，略過重發\"\n    if receipt.get(\"publish_attempted\"):\n        return \"結果不明，先查證\"\n    return \"尚未嘗試，可準備發布\"\n\nprint(next_step({\"post_verified\": True}))\nprint(next_step({\"publish_attempted\": True}))\nprint(next_step({}))",
+          "notes": [
+            [
+              "先寫中文規則",
+              "已驗證成功就不重發；送過請求卻沒有結果，就先查證；確定尚未嘗試，才準備下一步。這段只回傳文字，不會實際發文。"
+            ],
+            [
+              "get",
+              "從字典讀取欄位，缺少時預設None；在if裡視為不成立。正式收據應另做型別和必要欄位驗證。"
+            ],
+            [
+              "判斷順序",
+              "先查成功，才能讓已完成的工作跳過；再查送出過卻沒確認的狀態，避免連線中斷時重送。"
+            ],
+            [
+              "return",
+              "各分支直接回傳決策，沒有建立容器、寄信或呼叫外部API。print只用來觀察。"
+            ],
+            [
+              "重試與去重",
+              "讀資料可依錯誤種類設有限次重試；會產生外部結果的動作則要保留識別碼並回讀。這個小函式本身不是完整交易鎖或exactly-once保證。"
+            ]
+          ],
+          "task": "新增一筆同時有post_verified=True與publish_attempted=True的收據，解釋為何要先檢查已完成。",
+          "expected": "已確認發文，略過重發\n結果不明，先查證\n尚未嘗試，可準備發布"
+        }
+      ],
+      "check": "為什麼HTTP逾時不能直接當成「對方一定沒有發文」？",
+      "sources": [
+        {
+          "title": "Python 官方 JSON 說明",
+          "url": "https://docs.python.org/3/library/json.html"
+        },
+        {
+          "title": "Python 程序結果與returncode（本課不啟動子程序）",
+          "url": "https://docs.python.org/3/library/subprocess.html"
+        }
+      ],
+      "threads_lesson": {
+        "concept": "重跑之前先問：確定沒送過，還是送過但不知道結果？保存狀態可以避免連線中斷後盲目重發。",
+        "code": "receipt = {\"publish_attempted\": True}\nprint(receipt.get(\"publish_attempted\"))\nprint(receipt.get(\"post_verified\", False))",
+        "output": "True\nFalse",
+        "explanations": [
+          "第 1 行：建立教學字典 receipt；publish_attempted=True 表示曾嘗試送出，不表示已確認成功。",
+          "第 2 行：get 讀出 publish_attempted，print 顯示 True；這次只讀資料，不會發文。",
+          "第 3 行：post_verified 不存在，get 使用預設值 False，再由 print 顯示；預設值只表示尚未確認。"
+        ],
+        "mistake": "尚未確認不是確定失敗；退出碼也不能替代貼文全文或網站版本核對。",
+        "exercise": "先猜把 post_verified 設為 True 後，兩行輸出會如何改變，再執行核對。若只知道曾嘗試送出，為什麼應先查證？"
+      }
+    }
   }
 ]
