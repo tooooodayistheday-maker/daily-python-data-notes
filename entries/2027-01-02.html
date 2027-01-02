@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KNRDWK95"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>成果：詞彙資料分析小工具｜每天一點 Python</title>
+
+
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="application/rss+xml" title="每天一點 Python" href="../feed.xml"><link rel="stylesheet" href="../python-playground.css?v=20261214"><script defer src="../python-playground.js?v=20261214"></script><meta name="google-adsense-account" content="ca-pub-8446150369197478"><!-- SEO-META-START --><link rel="canonical" href="https://python.tooooodayistheday.com/entries/2027-01-02.html"><meta name="description" content="整合 · 搜尋 · 統計 · CSV"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="article"><meta property="og:locale" content="zh_TW"><meta property="og:site_name" content="每天一點 Python"><meta property="og:title" content="成果：詞彙資料分析小工具｜每天一點 Python"><meta property="og:description" content="整合 · 搜尋 · 統計 · CSV"><meta property="og:url" content="https://python.tooooodayistheday.com/entries/2027-01-02.html"><meta property="og:image" content="https://python.tooooodayistheday.com/assets/seo-cover.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="成果：詞彙資料分析小工具｜每天一點 Python"><meta name="twitter:description" content="整合 · 搜尋 · 統計 · CSV"><meta name="twitter:image" content="https://python.tooooodayistheday.com/assets/seo-cover.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://python.tooooodayistheday.com/entries/2027-01-02.html#content", "url": "https://python.tooooodayistheday.com/entries/2027-01-02.html", "name": "成果：詞彙資料分析小工具｜每天一點 Python", "headline": "成果：詞彙資料分析小工具｜每天一點 Python", "description": "整合 · 搜尋 · 統計 · CSV", "inLanguage": "zh-Hant", "image": "https://python.tooooodayistheday.com/assets/seo-cover.png", "isPartOf": {"@type": "WebSite", "@id": "https://python.tooooodayistheday.com/#website", "name": "每天一點 Python", "url": "https://python.tooooodayistheday.com/"}, "publisher": {"@type": "Organization", "name": "日常的非常好奇", "url": "https://tooooodayistheday.com/"}, "author": {"@type": "Person", "name": "tooooodayistheday", "url": "https://python.tooooodayistheday.com/publisher.html"}, "datePublished": "2027-01-02", "citation": ["https://docs.python.org/zh-tw/3/tutorial/", "https://docs.python.org/3/library/"]}</script><!-- SEO-META-END --></head><body>
+<header class="site-header"><a class="brand" href="../index.html"><span class="brand-code">py.</span><span>每天一點 Python<small>DAILY DATA NOTES</small></span></a>
+<nav aria-label="主要導覽"><a href="../index.html#latest">最新單元</a><a href="../index.html#archive">學習紀錄</a><a href="../index.html#path">學習路線</a></nav></header><main class="article"><a class="back" href="../index.html#archive">回到所有學習筆記</a><div class="article-meta"><span>NOTE 021</span><time>2027-01-02</time><span>Python 基礎</span></div><h1>成果：詞彙資料分析小工具</h1><p class="article-intro">整合 · 搜尋 · 統計 · CSV · 每次約 15 分鐘，可分多次完成</p><div class="article-purpose">這篇要練習的，不只是把程式跑完：先看資料或程式正在做什麼，寫下預測，執行後再說明差異。這是公開教材更新，不是個人完成紀錄。</div><section class="lesson-section"><p class="section-kicker">READ / THINK / PRACTICE</p><h2>把前面的能力組成一份作品</h2><div class="code-head"><span>Python</span><button data-copy="example-1">複製程式碼</button></div><pre><code id="example-1">import json
+import csv
+from pathlib import Path
+
+def clean_words(rows):
+    cleaned = []
+    seen = set()
+    for row in rows:
+        word = row[&quot;word&quot;].strip()
+        if word == &quot;&quot; or word in seen:
+            continue
+        cleaned.append({&quot;word&quot;: word, &quot;category&quot;: row[&quot;category&quot;]})
+        seen.add(word)
+    return cleaned
+
+def search_words(rows, keyword):
+    matches = []
+    for row in rows:
+        if keyword.lower() in row[&quot;word&quot;].lower():
+            matches.append(row)
+    return matches
+
+text = Path(&quot;words.json&quot;).read_text(encoding=&quot;utf-8&quot;)
+payload = json.loads(text)
+raw_words = payload[&quot;data&quot;]
+words = clean_words(raw_words)
+keyword = &quot;p&quot;
+matches = search_words(words, keyword)
+
+counts = {}
+for row in words:
+    category = row[&quot;category&quot;]
+    counts[category] = counts.get(category, 0) + 1
+
+with open(&quot;word_report.csv&quot;, &quot;w&quot;, encoding=&quot;utf-8-sig&quot;, newline=&quot;&quot;) as file:
+    writer = csv.DictWriter(file, fieldnames=[&quot;word&quot;, &quot;category&quot;])
+    writer.writeheader()
+    writer.writerows(words)
+
+print(&quot;原始筆數:&quot;, len(raw_words))
+print(&quot;清理後筆數:&quot;, len(words))
+print(&quot;搜尋結果:&quot;, len(matches))
+for row in matches:
+    print(row[&quot;word&quot;])
+print(&quot;分類統計:&quot;, counts)
+print(&quot;已產生 word_report.csv&quot;)</code></pre><div class="explanations"><section><h3><code>第 1～3 行：匯入工具</code></h3><p>json 解析資料、csv 輸出報表、Path 讀取檔案。這些都在前面練過，這裡把它們組在一起。</p></section><section><h3><code>第 5～14 行：clean_words</code></h3><p>輸入字典串列 rows，逐筆取 word 並 strip。空詞或重複詞用 continue 跳過；把乾淨詞與原分類組成新字典加入 cleaned，同時更新 seen，最後回傳結果。此版預期欄位完整且 word 是字串。</p></section><section><h3><code>第 16～21 行：search_words</code></h3><p>用與第 10 堂相同的搜尋結構，但現在每筆是字典，所以透過 row[&quot;word&quot;] 取得文字。lower 使英文大小寫不影響搜尋。</p></section><section><h3><code>第 23～28 行：載入與查詢</code></h3><p>相對路徑讀取教學 JSON，解析後取得原始串列，清理得到 words。keyword 是你可修改的查詢文字，matches 保存符合項目。</p></section><section><h3><code>第 30～33 行：分類計數</code></h3><p>只統計清理後 words，避免空詞與重複資料灌大筆數。get 提供初始數量 0，逐筆加 1。</p></section><section><h3><code>第 35～38 行：匯出</code></h3><p>使用第 13 堂的 DictWriter，將所有清理後詞彙寫成報表。這裡匯出的是 words，而不是只匯出搜尋到的 matches。</p></section><section><h3><code>第 40 行以後：顯示摘要</code></h3><p>顯示原始與清理後筆數、搜尋筆數、逐個搜尋結果、分類統計與檔名。這些輸出方便檢查資料流程是否合理。</p></section></div><div class="exercise"><span>換你動手</span><p>先自己組合各堂的程式。完成後用 keyword=&quot;SQL&quot; 與 &quot;xyz&quot; 各測試一次，再下載 .py、資料與 CSV。</p></div><details><summary>對照範例輸出</summary><pre>原始筆數: 6
+清理後筆數: 4
+搜尋結果: 2
+Python
+pandas
+分類統計: {&#x27;程式語言&#x27;: 1, &#x27;查詢語言&#x27;: 1, &#x27;資料分析&#x27;: 1, &#x27;資料工程&#x27;: 1}
+已產生 word_report.csv</pre><p>改寫程式後輸出可能不同；請先預測，再執行與解釋。</p></details></section><section class="checkpoint"><span>理解檢查</span><h2>請說明每一種資料型別、清理前後差異，以及匯出的究竟是哪個串列。</h2><p>用自己的話回答，再試著改一個條件或一筆資料。能說明「為什麼」，比只得到相同輸出更重要。</p><a class="button" href="../examples/2027-01-02.zip">下載本篇程式與教學資料</a></section><section class="sources"><h2>延伸閱讀與來源</h2><ul><li><a href="https://docs.python.org/zh-tw/3/tutorial/" target="_blank" rel="noopener">Python 官方教學</a></li><li><a href="https://docs.python.org/3/library/" target="_blank" rel="noopener">Python 標準函式庫</a></li></ul><p>教學示例與解說為本站整理；Kaggle 正式練習須自行加入競賽、閱讀規則並使用官方資料。網站示意輸出不是競賽成績。</p></section><nav class="lesson-pagination" aria-label="上一篇與下一篇"><a href="2027-01-01.html"><small>← 上一篇</small><strong>補跑也要有記憶：避免重複發布</strong></a><span class="boundary"><small>下一篇 →</small>已讀到最新一篇</span></nav></main>
+<footer><p>從看懂一行程式，到能說明每一次判斷。</p><p>本站記錄每日公開教材更新，不代表任何個人已完成或掌握。範例資料皆為教學示意。</p><a href="../feed.xml">RSS 訂閱</a></footer>
+<div id="copy-status" role="status" aria-live="polite"></div><script src="../app.js?v=20261204-events1"></script><aside data-publisher-links aria-label="網站資訊" style="padding:20px 16px;text-align:center;font-size:14px;line-height:1.8"><a href="https://python.tooooodayistheday.com/publisher.html" style="color:inherit">關於與聯絡</a> · <a href="https://python.tooooodayistheday.com/privacy.html" style="color:inherit">隱私權說明</a></aside></body></html>
